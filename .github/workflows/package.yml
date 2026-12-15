@@ -6,7 +6,7 @@ on:
   push:
 
 env:
-  LIBRDKAFKA_VERSION: v2.16.0.1
+  LIBRDKAFKA_VERSION: v2.16.0.3-RC1
 
 jobs:
   build-linux:
@@ -59,6 +59,8 @@ jobs:
         run: |
           ./tools/mingw-w64/msys2-dependencies.sh
           bash tools/mingw-w64/semaphore_commands.sh
+          # unzip is installed into MSYS2 by msys2-dependencies.sh; Git Bash does not find it on the default PATH.
+          export PATH="$PATH:/c/msys64/usr/bin"
           bash tools/wheels/install-librdkafka.sh ${LIBRDKAFKA_VERSION#v} dest
           tools/wheels/build-wheels.bat x64 win_amd64 dest wheelhouse
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
