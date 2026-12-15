@@ -6,7 +6,7 @@ on:
   push:
 
 env:
-  LIBRDKAFKA_VERSION: v2.16.0.1
+  LIBRDKAFKA_VERSION: v2.16.0.3-RC1
 
 jobs:
   build-linux:
